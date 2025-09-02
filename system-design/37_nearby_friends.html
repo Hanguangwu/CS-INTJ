@@ -1,0 +1,382 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>37_nearby_friends - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="17-设计附近的朋友"><a class="header" href="#17-设计附近的朋友">17. 设计附近的朋友</a></h1>
+<p>本章重点设计一个可扩展的后端系统，用于支持一个应用程序，用户可以分享自己的位置并发现附近的朋友。</p>
+<p>与“邻近”章节的主要区别在于，在本问题中，位置是不断变化的，而在“邻近”章节中，商业地址大致保持不变。</p>
+<h2 id="第一步理解问题并确定设计范围"><a class="header" href="#第一步理解问题并确定设计范围">第一步：理解问题并确定设计范围</a></h2>
+<p>一些引导面试的问题：</p>
+<ul>
+<li><strong>候选人</strong>: “附近”的地理距离是多少？</li>
+<li><strong>面试官</strong>: 5 英里，这个数字应该是可配置的。</li>
+<li><strong>候选人</strong>: 距离是按直线距离计算，还是考虑如河流等障碍物？</li>
+<li><strong>面试官</strong>: 是的，这是一个合理的假设。</li>
+<li><strong>候选人</strong>: 应用有多少用户？</li>
+<li><strong>面试官</strong>: 10 亿用户，其中 10%使用附近朋友功能。</li>
+<li><strong>候选人</strong>: 我们需要存储位置历史吗？</li>
+<li><strong>面试官</strong>: 是的，这对于例如机器学习可能有价值。</li>
+<li><strong>候选人</strong>: 我们可以假设不活跃的朋友会在 10 分钟后从功能中消失吗？</li>
+<li><strong>面试官</strong>: 是的。</li>
+<li><strong>候选人</strong>: 我们需要担心 GDPR 等隐私法规吗？</li>
+<li><strong>面试官</strong>: 不，为了简化设计不考虑这个问题。</li>
+</ul>
+<h3 id="功能需求"><a class="header" href="#功能需求">功能需求</a></h3>
+<ul>
+<li>用户应能够在移动应用中看到附近的朋友。每个朋友都有一个距离和时间戳，表示位置何时更新。</li>
+<li>附近朋友列表应每隔几秒更新一次。</li>
+</ul>
+<h3 id="非功能需求"><a class="header" href="#非功能需求">非功能需求</a></h3>
+<ul>
+<li><strong>低延迟</strong> - 重要的是接收位置更新时没有太大的延迟。</li>
+<li><strong>可靠性</strong> - 偶尔丢失数据点是可以接受的，但系统应保持一般可用。</li>
+<li><strong>最终一致性</strong> - 位置数据存储不需要强一致性。不同副本之间的几秒延迟在接收位置数据时是可以接受的。</li>
+</ul>
+<h3 id="粗略估算"><a class="header" href="#粗略估算">粗略估算</a></h3>
+<p>一些用来确定潜在规模的估算：</p>
+<ul>
+<li>附近的朋友是指 5 英里半径内的朋友。</li>
+<li>位置刷新间隔为 30 秒。由于人类步行速度较慢，因此不需要过于频繁地更新位置。</li>
+<li>平均每天有 1 亿用户使用该功能，10%的用户同时在线，即 1000 万用户。</li>
+<li>平均每个用户有 400 个朋友，所有朋友都在使用附近朋友功能。</li>
+<li>应用每页显示 20 个附近的朋友。</li>
+<li>位置更新 QPS = 1000 万 / 30 == ~34 万次更新每秒。</li>
+</ul>
+<h2 id="第二步提出高层设计并获得认同"><a class="header" href="#第二步提出高层设计并获得认同">第二步：提出高层设计并获得认同</a></h2>
+<p>在探讨 API 和数据模型设计之前，我们首先要研究我们将使用的通信协议，因为它比传统的请求-响应通信模型要少见。</p>
+<h3 id="高层设计"><a class="header" href="#高层设计">高层设计</a></h3>
+<p>从高层来看，我们希望建立有效的消息传递机制，以便在同行之间传递信息。虽然可以通过点对点协议实现，但这对于一个网络连接不稳定、功耗要求严格的移动应用并不实际。</p>
+<p>一个更实际的方式是使用共享的后端作为一个向朋友扩展的机制：</p>
+<p><img src="../image/system-design-196.png" alt="fan-out-backend" /></p>
+<p>后端做什么？</p>
+<ul>
+<li>接收所有活跃用户的位置信息更新。</li>
+<li>对每个位置更新，查找所有应该接收该信息的活跃用户，并将其转发给他们。</li>
+<li>如果朋友之间的距离超出了配置的阈值，则不转发位置信息。</li>
+</ul>
+<p>这听起来很简单，但挑战在于如何设计一个能应对我们所面临的规模的系统。</p>
+<p>我们先从一个简单的设计开始，并在深入探讨时讨论更先进的方法：</p>
+<p><img src="../image/system-design-197.png" alt="simple-high-level-design" /></p>
+<ul>
+<li>负载均衡器将流量分发到 REST API 服务器和双向 WebSocket 服务器。</li>
+<li>REST API 服务器处理辅助任务，如管理朋友、更新个人资料等。</li>
+<li>WebSocket 服务器是有状态的，它将位置更新请求转发到相应的客户端。它还负责初始化时为移动客户端提供附近朋友的位置数据（稍后会详细讨论）。</li>
+<li>Redis 位置缓存用于存储每个活跃用户的最新位置数据。缓存中的每条记录都有 TTL。当 TTL 过期时，用户将不再活跃，并且他们的数据将从缓存中删除。</li>
+<li>用户数据库存储用户和朋友数据。可以使用关系型数据库或 NoSQL 数据库来存储这些数据。</li>
+<li>位置历史数据库存储用户位置数据的历史记录，这些数据不一定直接用于附近朋友功能，而是用于跟踪分析目的的历史数据。</li>
+<li>Redis 的 pub/sub 用于作为轻量级的消息总线，为每个用户的频道提供位置更新。</li>
+</ul>
+<p><img src="../image/system-design-198.png" alt="redis-pubsub-usage" /></p>
+<p>在上面的示例中，WebSocket 服务器订阅它们所连接用户的频道，并在收到位置更新时，将其转发给适当的用户。</p>
+<h3 id="定期位置更新"><a class="header" href="#定期位置更新">定期位置更新</a></h3>
+<p>定期位置更新的流程如下：</p>
+<p><img src="../image/system-design-199.png" alt="periodic-location-update" /></p>
+<ul>
+<li>移动客户端将位置更新发送到负载均衡器。</li>
+<li>负载均衡器将位置更新转发到 WebSocket 服务器的持久连接。</li>
+<li>WebSocket 服务器将位置数据保存到位置历史数据库。</li>
+<li>位置数据在位置缓存中更新。WebSocket 服务器还将在内存中保存位置数据，以便后续计算该用户的距离。</li>
+<li>WebSocket 服务器通过 Redis pub/sub 发布位置数据到该用户的频道。</li>
+<li>Redis pubsub 将位置更新广播到所有订阅该用户频道的服务器，即负责该用户朋友的服务器。</li>
+<li>订阅的 WebSocket 服务器收到位置更新，计算哪些用户应该接收到该更新，并将其发送。</li>
+</ul>
+<p>以下是相同流程的更详细版本：</p>
+<p><img src="../image/system-design-200.png" alt="detailed-periodic-location-update" /></p>
+<p>平均而言，将转发 40 次位置更新，因为每个用户平均有 400 个朋友，其中 10%在任何时候都在线。</p>
+<h3 id="api-设计"><a class="header" href="#api-设计">API 设计</a></h3>
+<p>我们需要支持的 WebSocket 操作：</p>
+<ul>
+<li><strong>定期位置更新</strong> - 用户将位置数据发送到 WebSocket 服务器。</li>
+<li><strong>客户端接收位置更新</strong> - 服务器将朋友位置数据和时间戳发送给客户端。</li>
+<li><strong>WebSocket 客户端初始化</strong> - 客户端发送用户位置，服务器返回附近朋友的位置数据。</li>
+<li><strong>订阅新朋友</strong> - WebSocket 服务器向移动客户端发送朋友 ID，客户端应开始跟踪该朋友（例如，当朋友首次上线时）。</li>
+<li><strong>取消订阅朋友</strong> - WebSocket 服务器向移动客户端发送朋友 ID，客户端应取消订阅（例如，朋友下线时）。</li>
+</ul>
+<p>HTTP API - 用于处理辅助任务的传统请求/响应负载。</p>
+<h3 id="数据模型"><a class="header" href="#数据模型">数据模型</a></h3>
+<ul>
+<li>位置缓存将存储<code>user_id</code>和<code>lat,long,timestamp</code>之间的映射。Redis 非常适合用于这个缓存，因为我们只关心当前的位置，并且它支持 TTL 过期，这对于我们的用例至关重要。</li>
+<li>位置历史表存储相同的数据，但以关系表的形式存储，包含上述四列。可以使用 Cassandra 来存储这些数据，因为它针对写密集型负载进行了优化。</li>
+</ul>
+<h2 id="第三步深入设计"><a class="header" href="#第三步深入设计">第三步：深入设计</a></h2>
+<p>让我们讨论如何扩展高层设计，以便在我们目标的规模下运行。</p>
+<h3 id="每个组件的扩展性如何"><a class="header" href="#每个组件的扩展性如何">每个组件的扩展性如何？</a></h3>
+<ul>
+<li><strong>API 服务器</strong> - 可以通过自动扩展组和复制服务器实例轻松扩展。</li>
+<li><strong>WebSocket 服务器</strong> - 我们可以轻松扩展 WebSocket 服务器，但需要确保在关闭服务器时优雅地关闭现有连接。例如，我们可以将服务器标记为“排空”状态，停止将连接发送到该服务器，最终将其从服务器池中移除。</li>
+<li><strong>客户端初始化</strong> - 当客户端首次连接到服务器时，它将获取用户的朋友，订阅他们的 Redis pub/sub 频道，从缓存中获取他们的位置，最后将其转发给客户端。</li>
+<li><strong>用户数据库</strong> - 我们可以根据<code>user_id</code>对数据库进行分片。也可以通过专门的服务和 API 暴露用户/朋友数据，由专门的团队管理。</li>
+<li><strong>位置缓存</strong> - 我们可以通过启动多个 Redis 节点来轻松分片缓存。此外，TTL 对最大内存使用量做了限制。但我们仍然希望处理大量的写负载。</li>
+<li><strong>Redis pub/sub 服务器</strong> - 我们利用没有在使用中的频道不会占用内存的特点。因此，我们可以为所有使用附近朋友功能的用户预分配频道，以避免在用户上线时需要处理新频道的创建和通知活跃的 WebSocket 服务器。</li>
+</ul>
+<h3 id="深入扩展-redis-pubsub-组件"><a class="header" href="#深入扩展-redis-pubsub-组件">深入扩展 Redis pub/sub 组件</a></h3>
+<p>我们需要大约 200GB 的内存来维护所有的 pub/sub 频道。这可以通过使用两台各 100GB 的 Redis 服务器来实现。</p>
+<p>考虑到我们每秒需要推送约 1400 万个位置更新，我们将需要至少 140 台 Redis 服务器来处理这么大的负载，假设每台服务器可以处理约 10 万个推送每秒。</p>
+<p>因此，我们需要一个分布式 Redis 服务器集群来处理巨大的 CPU 负载。</p>
+<p>为了支持分布式 Redis 集群，我们需要使用服务发现组件，如 Zookeeper 或 etcd，来跟踪哪些服务器是活跃的。</p>
+<p>我们需要在服务发现组件中编码以下数据：</p>
+<p><img src="../image/system-design-201.png" alt="channel-distribution-data" /></p>
+<p>WebSocket 服务器使用从 Zookeeper 获取的编码数据来确定特定频道的位置。为了提高效率，</p>
+<p>哈希环数据可以在每个 WebSocket 服务器上缓存。</p>
+<p>对于扩展服务器集群，我们可以设置每日作业，根据历史流量数据按需扩展集群。我们还可以过度配置集群，以应对负载峰值。</p>
+<p>Redis 集群可以被视为有状态存储服务器，因为频道的状态需要协调与订阅者的交互，以便在集群中新增节点时进行迁移。</p>
+<p>在扩展操作期间，我们需要关注以下潜在问题：</p>
+<ul>
+<li>在服务器迁移时，WebSocket 服务器可能会遇到大量的重新订阅请求。</li>
+<li>在此过程中，某些客户端的位置更新可能会丢失，虽然这对问题是可以接受的，但我们仍然应尽量减少此类事件。可以考虑在一天流量最低时进行此操作。</li>
+<li>我们可以利用一致性哈希来最小化在添加/移除服务器时需要迁移的频道数量。</li>
+</ul>
+<p><img src="../image/system-design-202.png" alt="consistent-hashing" /></p>
+<h3 id="添加移除朋友"><a class="header" href="#添加移除朋友">添加/移除朋友</a></h3>
+<p>每当朋友添加/移除时，负责受影响用户的 WebSocket 服务器需要订阅/取消订阅该朋友的频道。</p>
+<p>由于“附近朋友”功能是更大应用的一部分，我们可以假设，当任何事件发生时，移动客户端会注册一个回调，并向 WebSocket 服务器发送消息，执行适当的操作。</p>
+<h3 id="拥有许多朋友的用户"><a class="header" href="#拥有许多朋友的用户">拥有许多朋友的用户</a></h3>
+<p>我们可以限制每个用户可以拥有的最大朋友数，例如 Facebook 最大朋友数为 5000。</p>
+<p>处理“鲸鱼”用户的 WebSocket 服务器可能会有更大的负载，但只要我们有足够的 WebSocket 服务器，就可以应对。</p>
+<h3 id="随机附近的人"><a class="header" href="#随机附近的人">随机附近的人</a></h3>
+<p>如果面试官希望更新设计，加入一个功能，偶尔能看到一个随机的人出现在附近朋友的地图上怎么办？</p>
+<p>一种解决方法是定义一个基于地理哈希的 pub/sub 频道池：</p>
+<p><img src="../image/system-design-203.png" alt="geohash-pubsub" /></p>
+<p>任何位于该地理哈希范围内的人都订阅相应的频道，以接收随机用户的位置更新：</p>
+<p><img src="../image/system-design-204.png" alt="location-updates-geohash" /></p>
+<p>我们还可以订阅多个地理哈希，以处理某个用户接近边界地理哈希的情况：</p>
+<p><img src="../image/system-design-205.png" alt="geohash-borders" /></p>
+<h3 id="redis-pubsub-的替代方案"><a class="header" href="#redis-pubsub-的替代方案">Redis pub/sub 的替代方案</a></h3>
+<p>使用 Redis 作为 pub/sub 的替代方案是利用 Erlang - 一种为分布式计算应用优化的通用编程语言。</p>
+<p>我们可以生成数百万个小的 Erlang 进程来进行相互通信。我们可以在分布式 Erlang 应用程序中处理 WebSocket 连接和 pub/sub 频道。</p>
+<p>然而，使用 Erlang 的挑战在于，它是一种小众编程语言，可能很难找到强大的 Erlang 开发者。</p>
+<h2 id="第四步总结"><a class="header" href="#第四步总结">第四步：总结</a></h2>
+<p>我们成功地设计了一个支持附近朋友功能的系统。</p>
+<p>核心组件：</p>
+<ul>
+<li>WebSocket 服务器 - 用于客户端与服务器之间的实时通信</li>
+<li>Redis - 用于快速读取和写入位置数据 + pub/sub 频道</li>
+</ul>
+<p>我们还探讨了如何扩展 REST API 服务器、WebSocket 服务器、数据层、Redis pub/sub 服务器，并探讨了使用 Redis Pub/Sub 的替代方案。我们还探讨了“随机附近的人”功能。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/36_proximity_service.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/38_google_maps.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/36_proximity_service.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/38_google_maps.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

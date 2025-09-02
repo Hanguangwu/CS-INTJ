@@ -1,0 +1,320 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>19_message_queues - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="20-消息队列"><a class="header" href="#20-消息队列">20. 消息队列</a></h1>
+<h2 id="什么是消息队列"><a class="header" href="#什么是消息队列">什么是消息队列</a></h2>
+<p>消息队列（Message Queue, MQ）是一种用于在分布式系统中实现异步通信的数据结构。消息队列通过在消息的发送方和接收方之间引入缓冲区，解耦了发送和接收流程，提高了系统的可扩展性和可靠性。它是现代软件架构中非常常见的工具，尤其在微服务、事件驱动设计和分布式系统中。</p>
+<p>假设我们有两个服务：A 和 B。A 每秒生成 200 条消息，而 B 每秒只能处理 100 条消息。如果直接通信，B 很容易崩溃。为了缓解压力，我们可以在两者之间加入一个缓冲层，这就是消息队列的基本思想。</p>
+<p><img src="../image/system-15.png" alt="" /></p>
+<p>消息队列的核心是一个链表结构，每个节点存储一条消息，并通过 Offset 记录消息的位置。消费者按序处理这些消息，保证在自己的处理能力范围内运行。通过将队列从内存移至独立的进程，消息即使在服务重启时也能保留。</p>
+<p><img src="../image/system-16.png" alt="" /></p>
+<p>像 A 服务这样负责发数据到消息队列的角色，就是<strong>生产者</strong>，像 B 服务这样处理消息的角色，就是<strong>消费者</strong>。</p>
+<h3 id="消息队列的常见模式"><a class="header" href="#消息队列的常见模式">消息队列的常见模式</a></h3>
+<ol>
+<li><strong>点对点模式（P2P, Point-to-Point）</strong>
+<ul>
+<li>每个消息只能被一个消费者处理。适用于任务分发场景，例如订单处理。</li>
+</ul>
+</li>
+<li><strong>发布/订阅模式（Pub/Sub）</strong>
+<ul>
+<li>消息会广播给所有订阅者，常用于事件通知和日志收集场景。</li>
+</ul>
+</li>
+</ol>
+<h2 id="高性能"><a class="header" href="#高性能">高性能</a></h2>
+<p>如果 B 服务由于性能较差，消息队列里会不断堆积数据，为了提升性能，我们可以扩展更多的消费者, 这样消费速度就上去了，相对的我们就可以增加更多生产者，提升消息队列的吞吐量。</p>
+<p><img src="../image/system-17.png" alt="" /></p>
+<p>随着生产者和消费者都变多，我们会发现它们会同时争抢同一个消息队列，抢不到的一方就得等待。</p>
+<p>为了解决这个问题，可以对消息进行分类，每一类是一个 <strong>topic</strong>，然后根据 topic 新增队列的数量，生产者将数据按 topic 投递到不同的队列中，消费者则根据需要订阅不同的 topic。这就大大降低了 topic 队列的压力。</p>
+<p><img src="../image/system-18.png" alt="" /></p>
+<p>但单个 topic 的消息还是可能过多，我们可以将单个队列，拆成好几段，每段就是一个 <strong>partition 分区</strong>，每个消费者负责一个 partition。
+这就大大降低了争抢，提升了消息队列的性能。</p>
+<p><img src="../image/system-19.png" alt="" /></p>
+<h2 id="高扩展性"><a class="header" href="#高扩展性">高扩展性</a></h2>
+<p>随着 partition 变多，如果 partition 都在同一台机器上的话，就会导致单机 cpu 和内存过高，影响整体系统性能。</p>
+<p><img src="../image/system-20.png" alt="" /></p>
+<p>于是我们可以申请更多的机器，将 partition 分散部署在多台机器上，这每一台机器，就代表一个 <strong>broker</strong>。我们可以通过增加 broker 缓解机器 cpu 过高带来的性能问题。</p>
+<p><img src="../image/system-21.png" alt="" /></p>
+<h2 id="高可用"><a class="header" href="#高可用">高可用</a></h2>
+<p>此时还有个问题，如果其中一个 partition 所在的 broker 挂了，那 broker 里所有 partition 的消息就都没了。</p>
+<p>所以需要给 partition 多加几个副本，也就是 replicas，将它们分为 Leader 和 Follower。Leader 负责应付生产者和消费者的读写请求，而 Follower 只管同步 Leader 的消息。</p>
+<p><img src="../image/system-22.png" alt="" /></p>
+<p>将 Leader 和 Follower 分散到不同的 broker 上，这样 Leader 所在的 broker 挂了，也不会影响到 Follower 所在的 broker, 并且还能从 Follower 中选举出一个新的 Leader partition 顶上。这样就保证了消息队列的高可用。</p>
+<p><img src="../image/system-23.png" alt="" /></p>
+<h2 id="持久化和过期策略"><a class="header" href="#持久化和过期策略">持久化和过期策略</a></h2>
+<p>刚刚提到的是几个 broker 挂掉的情况，现在假设所有 broker 都挂了，数据就全丢了。</p>
+<p>为了解决这个问题，我们不能光把数据放内存里，还要持久化到磁盘中，这样哪怕全部 broker 都挂了，数据也不会全丢，重启服务后，也能从磁盘里读出数据，继续工作。</p>
+<p><img src="../image/system-24.png" alt="" /></p>
+<p>但磁盘总是有限的，一直往里写数据迟早有一天会满，所以还需要给数据加上保留策略（retention policy），比如磁盘数据超过一定大小或消息放置超过一定时间就会被清理掉。</p>
+<h2 id="consumer-group"><a class="header" href="#consumer-group">Consumer Group</a></h2>
+<p>为了更灵活地满足不同业务需求，还需要引入**消费者组（Consumer Group）**的概念。一个消费者组由一组消费者实例组成，共同消费指定主题的消息。在同一消费者组内，每个 Partition 只能被一个消费者实例处理，确保消息不会被重复消费；而不同的消费者组可以独立消费相同的消息。</p>
+<ul>
+<li><strong>单一业务方扩展</strong>：对于一个消费业务方（例如 B 服务），可以通过增加实例扩展消费能力，这些实例共享同一个消费者组，消费进度（Offset）统一维护。</li>
+<li><strong>多业务方解耦</strong>：当新的业务方（例如 C 服务）需要处理相同的消息时，可以创建一个独立的消费者组，从头或指定 Offset 开始消费，不受 B 服务的影响。</li>
+</ul>
+<p>消费者组机制允许消息队列在<strong>水平扩展</strong>和<strong>业务独立性</strong>之间取得平衡，使其适用于多种复杂场景。</p>
+<p><img src="../image/system-26.png" alt="" /></p>
+<h2 id="zookeeper"><a class="header" href="#zookeeper">ZooKeeper</a></h2>
+<p>为了协调多个组件的状态和元数据，还需要引入<strong>ZooKeeper</strong>，它负责统一管理集群中的元数据，包括：</p>
+<ol>
+<li><strong>Broker 状态</strong>：实时监控每个 Broker 是否可用。</li>
+<li><strong>Partition 元数据</strong>：管理 Partition 的 Leader 和 Follower 信息。</li>
+<li><strong>消费者组的 Offset 信息</strong>：跟踪各组的消费进度。</li>
+</ol>
+<p>ZooKeeper 定期与 Broker 和消费者通信，确保集群的一致性。当某个 Broker 挂掉时，ZooKeeper 会通知集群重新选举 Leader 或重新分配 Partition。</p>
+<p><img src="../image/system-25.png" alt="" /></p>
+<h2 id="kafka"><a class="header" href="#kafka">Kafka</a></h2>
+<p>经过多轮优化后，最初简单的消息队列已经演变为一个<strong>高性能、高扩展性、高可用</strong>的分布式消息系统，这就是<strong>Kafka</strong>。</p>
+<p>Kafka 的核心设计包括以下特点：</p>
+<ul>
+<li><strong>分区与分布式架构</strong>：通过 Partition 提升并行处理能力，借助 Broker 分散负载，保障高扩展性。</li>
+<li><strong>副本与 Leader 机制</strong>：通过副本提高数据可靠性，Leader 负责写入性能，Follower 提供高可用性。</li>
+<li><strong>持久化与策略管理</strong>：磁盘日志持久化保护数据不丢失，灵活的 Retention 策略释放存储压力。</li>
+<li><strong>灵活的消费模式</strong>：支持单一消费者和消费者组，满足多业务需求。</li>
+</ul>
+<p>Kafka 被广泛应用于日志收集、实时数据流处理、事件驱动架构等场景，是现代分布式系统的核心中间件之一。</p>
+<p><img src="../image/system-27.png" alt="" /></p>
+<h2 id="常见的消息队列"><a class="header" href="#常见的消息队列">常见的消息队列</a></h2>
+<ol>
+<li><strong>RabbitMQ</strong>：基于 AMQP 协议，功能丰富，支持复杂路由和持久化。</li>
+<li><strong>Kafka</strong>：高吞吐量，适合实时数据流处理和日志聚合。</li>
+<li><strong>ActiveMQ</strong>：开源消息队列，支持多种协议。</li>
+<li><strong>Redis Streams</strong>：Redis 提供的轻量级消息队列。</li>
+<li><strong>Amazon SQS</strong>：AWS 提供的完全托管的消息队列服务。</li>
+</ol>
+<h2 id="应用场景"><a class="header" href="#应用场景">应用场景</a></h2>
+<ol>
+<li><strong>异步任务处理</strong>：处理用户注册后的欢迎邮件、日志分析等非实时任务。</li>
+<li><strong>事件驱动架构</strong>：通过消息队列实现事件传播，例如用户触发行为后推送多种通知。</li>
+<li><strong>分布式事务</strong>：在分布式系统中，利用消息队列实现最终一致性。</li>
+<li><strong>日志收集</strong>：将分布式系统的日志聚合到消息队列，再进行统一分析和存储。</li>
+</ol>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/18_object_storage.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/20_map_reduce.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/18_object_storage.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/20_map_reduce.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

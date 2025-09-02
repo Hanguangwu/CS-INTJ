@@ -1,0 +1,421 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>30_design_a_notification_system - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="10-设计通知系统"><a class="header" href="#10-设计通知系统">10. 设计通知系统</a></h1>
+<p>通知系统是许多应用程序的常见功能，用于向用户推送重要新闻、产品更新、事件提醒等信息。</p>
+<p>通知有多种形式：</p>
+<ul>
+<li>移动端推送通知</li>
+<li>短信</li>
+<li>邮件</li>
+</ul>
+<h2 id="第一步理解问题并确定设计范围"><a class="header" href="#第一步理解问题并确定设计范围">第一步：理解问题并确定设计范围</a></h2>
+<ul>
+<li><strong>候选人</strong>：系统支持哪些类型的通知？</li>
+<li><strong>面试官</strong>：推送通知、短信、电子邮件</li>
+<li><strong>候选人</strong>：它是实时系统吗？</li>
+<li><strong>面试官</strong>：软实时：尽量快速发送，但在高负载下允许一定延迟。</li>
+<li><strong>候选人</strong>：支持哪些设备？</li>
+<li><strong>面试官</strong>：iOS、Android、PC。</li>
+<li><strong>候选人</strong>：通知由什么触发？</li>
+<li><strong>面试官</strong>：通知可以由客户端应用程序触发，也可以在服务器端触发。</li>
+<li><strong>候选人</strong>：用户是否可以选择退出？</li>
+<li><strong>面试官</strong>：是</li>
+<li><strong>候选人</strong>：每天有多少条通知？</li>
+<li><strong>面试官</strong>：1000 万条移动端推送、100 万条短信、500 万封电子邮件</li>
+</ul>
+<h2 id="第二步提出高层设计并获得认可"><a class="header" href="#第二步提出高层设计并获得认可">第二步：提出高层设计并获得认可</a></h2>
+<p>现在可以开始探讨通知系统的高层设计了。</p>
+<h3 id="各种通知类型"><a class="header" href="#各种通知类型">各种通知类型</a></h3>
+<p>不同类型的通知是如何实现的？</p>
+<h4 id="ios-推送通知"><a class="header" href="#ios-推送通知">iOS 推送通知</a></h4>
+<p><img src="../image/system-design-87.png" alt="ios-push-notifications" /></p>
+<ul>
+<li>
+<p><strong>提供者</strong>：构建并发送通知请求到 Apple 推送通知服务 (APNs)。为此，它需要以下输入：</p>
+<ul>
+<li><strong>设备令牌</strong>：用于发送推送通知的唯一标识符。</li>
+<li><strong>负载</strong>：通知的 JSON 负载，例如：
+<pre><code>{
+   "aps":{
+      "alert":{
+         "title":"游戏请求",
+         "body":"Bob 想和你组队",
+         "action-loc-key":"PLAY"
+      },
+      "badge":5
+   }
+}
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>APNs</strong> - 苹果提供的服务，用于发送移动推送通知。</p>
+</li>
+<li>
+<p><strong>iOS 设备</strong> - 接收推送通知的客户端。</p>
+</li>
+</ul>
+<h4 id="android-推送通知"><a class="header" href="#android-推送通知">Android 推送通知</a></h4>
+<p>采用类似方法，但使用 Firebase Cloud Messaging (FCM) 作为 APNs 的替代方案。</p>
+<p><img src="../image/system-design-88.png" alt="android-push-notifications" /></p>
+<h4 id="短信"><a class="header" href="#短信">短信</a></h4>
+<p>利用第三方提供商如 Twilio 发送。</p>
+<p><img src="../image/system-design-89.png" alt="sms-messages" /></p>
+<h4 id="邮件"><a class="header" href="#邮件">邮件</a></h4>
+<p>虽然客户可以设置自己的邮件服务器，但大多数客户选择使用第三方服务，例如 Mailchimp:</p>
+<p><img src="../image/system-design-90.png" alt="email-sending" /></p>
+<p>这是包含所有通知提供商后的最终设计:</p>
+<p><img src="../image/system-design-91.png" alt="notification-providers-design" /></p>
+<h3 id="联系信息收集"><a class="header" href="#联系信息收集">联系信息收集</a></h3>
+<p>为了发送通知，需要先收集一些来自用户的输入。这通常在用户注册时完成：</p>
+<p><img src="../image/system-design-92.png" alt="contact-info-gathering" /></p>
+<p>存储联系信息的数据库表格示例：</p>
+<p><img src="../image/system-design-93.png" alt="contact-info-db" /></p>
+<h3 id="通知发送接收流程"><a class="header" href="#通知发送接收流程">通知发送/接收流程</a></h3>
+<p>这是通知系统的高层设计：</p>
+<p><img src="../image/system-design-94.png" alt="high-level-design" /></p>
+<ul>
+<li><strong>服务 1 到 N</strong> - 系统中的其他服务或定时任务触发通知发送事件。</li>
+<li><strong>通知系统</strong> - 接收通知发送消息，并将其传播到正确的提供者。</li>
+<li><strong>第三方服务</strong> - 负责通过适当的媒介将消息发送给正确的用户。此部分应该具备可扩展性，以便在将来更换第三方服务提供商时进行调整。</li>
+<li><strong>iOS、Android、SMS、Email</strong> - 用户在其设备上接收通知。</li>
+</ul>
+<p>此设计中的一些问题：</p>
+<ul>
+<li><strong>单点故障</strong> - 只有单一的通知服务。</li>
+<li><strong>难以扩展</strong> - 由于通知系统处理所有事务，独立扩展缓存、数据库、服务层等比较困难。</li>
+<li><strong>性能瓶颈</strong> - 将所有任务集中处理可能会成为瓶颈，特别是对于像构建 HTML 页面这种资源密集型的任务。</li>
+</ul>
+<h3 id="高层设计改进版"><a class="header" href="#高层设计改进版">高层设计（改进版）</a></h3>
+<p>相较于原始的简单设计，为解决单点故障、性能瓶颈等问题，进行了以下改进：</p>
+<ul>
+<li>将数据库和缓存移出通知服务</li>
+<li>添加更多通知服务器并设置自动扩展与负载均衡</li>
+<li>引入消息队列以解耦系统组件</li>
+</ul>
+<p><img src="../image/system-design-95.png" alt="high-level-design-improved" /></p>
+<ul>
+<li><strong>服务 1 到 N</strong> - 系统中发送通知的其他服务。</li>
+<li><strong>通知服务器</strong> - 提供发送通知的 API，面向内部服务或已验证的客户端，进行基本验证，获取通知模板并从数据库中取出，讲通知数据放入消息队列进行并行处理。</li>
+<li><strong>缓存</strong> - 存储用户信息、设备信息、通知模板等。</li>
+<li><strong>数据库</strong> - 存储有关用户、通知、设置等数据。</li>
+<li><strong>消息队列</strong> - 消除组件之间的依赖，作为缓冲区以等待通知发送。每个通知提供商都有一个独立的消息队列，避免单个第三方提供商的故障影响其他提供商。</li>
+<li><strong>工作进程</strong> - 从消息队列中拉取通知事件，并将其发送到相应的第三方服务。</li>
+<li><strong>第三方服务</strong> - 已在初始设计中涵盖。</li>
+<li><strong>iOS、Android、SMS、Email</strong> - 已在初始设计中涵盖。</li>
+</ul>
+<p>发送电子邮件的 API 调用示例：</p>
+<pre><code>{
+   "to":[
+      {
+         "user_id":123456
+      }
+   ],
+   "from":{
+      "email":"from_address@example.com"
+   },
+   "subject":"Hello World!",
+   "content":[
+      {
+         "type":"text/plain",
+         "value":"Hello, World!"
+      }
+   ]
+}
+</code></pre>
+<p>通知的生命周期示例：</p>
+<ul>
+<li>服务发起通知请求</li>
+<li>通知服务从数据库/缓存中获取元数据（用户信息、设置等）</li>
+<li>通知事件被发送到相应的队列中，供每个第三方提供商处理。</li>
+<li>工作进程从消息队列中提取通知并发送给第三方服务。</li>
+<li>第三方服务将通知传递给最终用户。</li>
+</ul>
+<h2 id="第三步深入设计"><a class="header" href="#第三步深入设计">第三步：深入设计</a></h2>
+<p>在这一部分，我们将讨论改进设计中的一些附加考虑因素。</p>
+<h3 id="可靠性"><a class="header" href="#可靠性">可靠性</a></h3>
+<p>为了保证系统的可靠性，需要考虑以下问题：</p>
+<ul>
+<li>数据丢失时会发生什么？</li>
+<li>收件人是否会收到通知且每次仅收到一次？</li>
+</ul>
+<p>为了避免数据丢失，我们可以将通知存储在工作进程的通知日志数据库中，并在通知未发送成功时进行重试：</p>
+<p><img src="../image/system-design-96.png" alt="notification-log-db" /></p>
+<p>那么，如何处理重复通知？</p>
+<p>由于无法保证通知的“精确一次”投递（除非第三方 API 提供幂等性键），偶尔会发生重复通知。如果第三方 API 不提供幂等性，仍可以通过在端实现去重机制来降低重复通知的概率，若通知事件 ID 已出现，则丢弃该事件。</p>
+<h3 id="通知模板"><a class="header" href="#通知模板">通知模板</a></h3>
+<p>为了避免客户端每次都重新构建通知，我们将引入通知模板，因为许多通知可以复用相同的模板：</p>
+<pre><code>TITLE:
+您的订单已签收
+
+BODY:
+您购买的[ITEM NAME]已经被签收，运单编号[ITEM TRACKING NUMBER]
+</code></pre>
+<h3 id="通知设置"><a class="header" href="#通知设置">通知设置</a></h3>
+<p>在发送任何通知之前，我们首先通过以下数据库表检查用户是否已选择接收指定通信渠道的通知：</p>
+<pre><code>user_id bigInt
+channel varchar # 推送通知、电子邮件或短信
+opt_in boolean # 用户是否选择接收通知
+</code></pre>
+<h3 id="限流"><a class="header" href="#限流">限流</a></h3>
+<p>为了避免过多通知让用户不堪重负，我们可以在客户端引入一些限流措施（由我们端实现），这样用户不会因为收到大量通知而立即选择取消订阅。</p>
+<h3 id="重试机制"><a class="header" href="#重试机制">重试机制</a></h3>
+<p>如果第三方提供者无法发送通知，通知将被放入重试队列。如果问题持续存在，则通知开发人员。</p>
+<h3 id="推送通知的安全性"><a class="header" href="#推送通知的安全性">推送通知的安全性</a></h3>
+<p>只有经过验证和认证的客户端才能通过我们的 API 发送推送通知。通过要求使用 <code>appKey</code> 和 <code>appSecret</code> 来实现这一点，灵感来源于 <code>Android/Apple</code> 的通知服务器。</p>
+<h3 id="监控队列中的通知"><a class="header" href="#监控队列中的通知">监控队列中的通知</a></h3>
+<p>一个关键的监控指标是队列中通知的数量。如果队列过大，我们可能需要增加更多的工作进程：</p>
+<p><img src="../image/system-design-97.png" alt="notifications-queue" /></p>
+<h3 id="事件追踪"><a class="header" href="#事件追踪">事件追踪</a></h3>
+<p>我们可能需要追踪与通知相关的某些事件，例如打开率、点击率等。</p>
+<p>通常，通过集成分析服务来完成这一点，因此我们需要将通知系统与某个分析服务进行集成。</p>
+<p><img src="../image/system-design-98.png" alt="notification-events" /></p>
+<h3 id="更新后的设计"><a class="header" href="#更新后的设计">更新后的设计</a></h3>
+<p>将所有内容汇总在一起，这是我们的最终设计：</p>
+<p><img src="../image/system-design-99.png" alt="final-design" /></p>
+<p>新增的其他功能：</p>
+<ul>
+<li>通知服务器配备了身份验证和限流功能。</li>
+<li>增加了重试机制来处理通知失败。</li>
+<li>增加了通知模板，以提供一致的通知体验。</li>
+<li>增加了监控和追踪系统，以便跟踪系统健康状况，并为未来的改进提供支持。</li>
+</ul>
+<h2 id="第四步总结"><a class="header" href="#第四步总结">第四步：总结</a></h2>
+<p>我们构建了一个支持多渠道的通知系统，采用了消息队列实现解耦，增强了系统的可扩展性与可靠性。</p>
+<p>我们还深入研究了一些组件和优化：</p>
+<ul>
+<li><strong>可靠性</strong>：添加了重试机制处理失败。</li>
+<li><strong>安全性</strong>：通过 <code>AppKey</code> 和 <code>AppSecret</code> 确保仅认证客户端可发送通知。</li>
+<li><strong>用户友好</strong>：支持退订与限流，用户可以选择不接收通知，服务在发送通知之前会先检查用户设置。</li>
+<li><strong>监控和优化</strong>：加入分析与监控，跟踪系统健康状态。</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/29_design_a_web_crawler.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/31_design_a_news_feed_system.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/29_design_a_web_crawler.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/31_design_a_news_feed_system.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

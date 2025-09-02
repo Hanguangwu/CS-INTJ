@@ -1,0 +1,345 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>3_networking_basics - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="4-网络基础"><a class="header" href="#4-网络基础">4. 网络基础</a></h1>
+<p>网络是系统设计中的一个关键概念，理解计算机如何通过网络进行通信是开发健壮软件解决方案的重要基础。本文将通过简单的类比和插图，深入探讨网络基础，包括 IP 地址、数据包、通信协议和端口等内容。</p>
+<h2 id="理解-ip-地址"><a class="header" href="#理解-ip-地址">理解 IP 地址</a></h2>
+<h3 id="什么是-ip-地址"><a class="header" href="#什么是-ip-地址">什么是 IP 地址？</a></h3>
+<p>IP 地址（Internet Protocol 地址）用来唯一标识网络中的设备，就像邮政地址用来唯一标识一栋房子一样。计算机通过了解彼此的 IP 地址，在互联网中进行通信。</p>
+<h3 id="ipv4-和-ipv6"><a class="header" href="#ipv4-和-ipv6">IPv4 和 IPv6</a></h3>
+<p>IP 地址有两个版本：IPv4 和 IPv6。</p>
+<ul>
+<li><strong>IPv4</strong>: 使用 32 位地址，可生成约 40 亿个唯一地址。IPv4 地址通常以点分十进制形式表示，例如：<code>192.168.1.1</code>，其中每部分的取值范围为 0 到 255。</li>
+<li><strong>IPv6</strong>: 为了解决 IPv4 地址耗尽的问题，IPv6 使用 128 位地址，提供了一个更大的地址池。IPv6 地址以十六进制形式表示，用冒号分隔，例如：<code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>。</li>
+</ul>
+<h4 id="ipv4-地址示意图"><a class="header" href="#ipv4-地址示意图">IPv4 地址示意图：</a></h4>
+<pre><code>+---------------------+
+| 192 | 168 |  1 |  1 |
++---------------------+
+  |     |     |     |
+0-255 0-255 0-255 0-255
+</code></pre>
+<h2 id="网络中的数据传输ip-数据包"><a class="header" href="#网络中的数据传输ip-数据包">网络中的数据传输：IP 数据包</a></h2>
+<p>在网络上传输数据时，数据会被分解为较小的单元，称为<strong>数据包</strong>。每个数据包不仅包含要传输的数据，还包含描述数据的元数据，例如源 IP 地址和目标 IP 地址。</p>
+<h3 id="internet-协议ip"><a class="header" href="#internet-协议ip">Internet 协议（IP）</a></h3>
+<p>Internet 协议负责管理数据如何在网络中从一台设备发送到另一台设备。每个 IP 数据包的头部包含如下元数据：</p>
+<ul>
+<li>源 IP 地址</li>
+<li>目标 IP 地址</li>
+<li>其他控制信息</li>
+</ul>
+<h4 id="类比邮寄信件"><a class="header" href="#类比邮寄信件">类比：邮寄信件</a></h4>
+<p>通过网络传输数据类似于邮寄信件：</p>
+<ul>
+<li><strong>信封</strong> = 数据包</li>
+<li><strong>信封上的地址</strong> = IP 地址</li>
+<li><strong>信封内的内容</strong> = 要传输的数据</li>
+</ul>
+<pre><code>+-------------------------------+
+|          IP 数据包             |
+| +---------+-----------------+ |
+| |   头部   |      数据       | |
+| +---------+-----------------+ |
++-------------------------------+
+  | 源IP地址     | 目标IP地址     |
+  | 192.168.1.1 | 93.184.216.34 |
+</code></pre>
+<h2 id="数据拆分tcp-和-udp"><a class="header" href="#数据拆分tcp-和-udp">数据拆分：TCP 和 UDP</a></h2>
+<p>在传输较大的数据时，它们可能无法放入一个单独的数据包中。例如，邮寄一本书需要将其分拆为多个信封。类似地，我们使用如 TCP（传输控制协议）和 UDP（用户数据报协议）的协议来管理数据传输。</p>
+<h3 id="tcp传输控制协议"><a class="header" href="#tcp传输控制协议">TCP（传输控制协议）</a></h3>
+<p>TCP 确保数据可靠传输且顺序正确。它将数据拆分成数据包，分配序列号，并在目标端重新组装。</p>
+<h4 id="tcp-数据包示意图"><a class="header" href="#tcp-数据包示意图">TCP 数据包示意图：</a></h4>
+<pre><code>+------------------------------+
+|          TCP 数据包           |
+| +---------+----------------+ |
+| | TCP头部  |      数据      | |
+| +---------+----------------+ |
++------------------------------+
+   | 序列号 |     数据       |
+</code></pre>
+<h3 id="udp用户数据报协议"><a class="header" href="#udp用户数据报协议">UDP（用户数据报协议）</a></h3>
+<p>相比之下，UDP 在发送数据包时不需要建立连接，也不确保数据包按顺序到达。它的速度更快，但可靠性较低，适用于视频流等对速度要求更高的应用。</p>
+<h2 id="通信端口"><a class="header" href="#通信端口">通信端口</a></h2>
+<p>端口是网络设备上的通信端点，就像房子的门用来打开特定的通信通道一样。常见的端口包括：</p>
+<ul>
+<li><strong>端口 80</strong>: HTTP 流量的默认端口</li>
+<li><strong>端口 443</strong>: HTTPS 流量的默认端口</li>
+<li><strong>端口 22</strong>: 用于 SSH（安全外壳协议）</li>
+</ul>
+<p>每台设备最多可以有 65,535 个端口（基于 16 位值），特定应用使用预定义的端口进行通信。</p>
+<h4 id="端口示例"><a class="header" href="#端口示例">端口示例：</a></h4>
+<pre><code>+-------------------+
+|      设备          |
+| +---------------+ |
+| |     端口       | |
+| +---+---+---+---+ |
+| |80 |443|22 |...| |
+| +---+---+---+---+ |
++-------------------+
+</code></pre>
+<h2 id="公网-ip-和私网-ip"><a class="header" href="#公网-ip-和私网-ip">公网 IP 和私网 IP</a></h2>
+<ul>
+<li><strong>公网 IP 地址</strong>: 可通过互联网访问，通常用于需要公开访问的服务器。</li>
+<li><strong>私网 IP 地址</strong>: 用于局域网（LAN），不能直接通过互联网访问。这些地址通常由路由器分配给家庭或办公室网络中的设备。</li>
+</ul>
+<h4 id="公网和私网-ip-地址示例"><a class="header" href="#公网和私网-ip-地址示例">公网和私网 IP 地址示例：</a></h4>
+<pre><code>+-----------------------------+
+|         互联网               |
+| +-----------------------+   |
+| |        公网 IP         |   |
+| |      203.0.113.5      |   |
+| +------------+----------+   |
+|              |              |
++--------------+--------------+
+               |
+        +------+------+
+        |    路由器    |
+        +------+------+
+               |
+    +----------+---------+
+    |     私网 IP 地址    |
+    | +-------+--------+ |
+    | | 192.168.0.2    | |
+    | +-------+--------+ |
+    | | 192.168.0.3    | |
+    | +-------+--------+ |
+    +--------------------+
+</code></pre>
+<h2 id="本地主机和保留-ip"><a class="header" href="#本地主机和保留-ip">本地主机和保留 IP</a></h2>
+<ul>
+<li><strong>本地主机 (<code>127.0.0.1</code>)</strong>: 是保留用于机器自我引用的特殊 IP 地址，常用于测试和开发环境。</li>
+</ul>
+<h4 id="本地访问应用示例"><a class="header" href="#本地访问应用示例">本地访问应用示例：</a></h4>
+<pre><code class="language-shell"># 访问本地运行的应用程序
+http://localhost:4200
+# 或
+http://127.0.0.1:4200
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/2_design_requirements.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/4_tcp_and_udp.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/2_design_requirements.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/4_tcp_and_udp.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

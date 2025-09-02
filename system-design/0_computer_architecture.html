@@ -1,0 +1,272 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>0_computer_architecture - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="1-计算机架构"><a class="header" href="#1-计算机架构">1. 计算机架构</a></h1>
+<p>在深入了解系统设计过程之前，首先需要理解计算机的构建模块、它们的重要性以及它们在系统设计中所扮演的角色。</p>
+<p><img src="../image/system-1.png" alt="" /></p>
+<h2 id="硬盘disk"><a class="header" href="#硬盘disk">硬盘（Disk）</a></h2>
+<p>硬盘是计算机的主要存储设备，具有<strong>持久性</strong>，即无论计算机处于开机还是关机状态，数据都会被保存。现代计算机的硬盘存储容量通常以 <strong>TB</strong>（太字节）为单位。</p>
+<p>回顾一下，1 字节由 8 位组成，而位（bit）是计算机中最小的度量单位——一个二进制值（如 000 或 111）。1 TB 等于 <code>10^12</code> 字节（约一万亿字节）。类似 U 盘这样的存储设备可能以 <strong>GB</strong>（吉字节）为单位存储数据，1 GB 等于 <code>10^9</code> 字节（约十亿字节）。</p>
+<p>你可能听说过以下术语：<strong>HDD</strong> 和 <strong>SSD</strong>。机械硬盘（HDD）和固态硬盘（SSD）都是持久存储设备，但后者因其速度更快而更加流行。不过，SSD 的价格通常比 HDD 高一些。</p>
+<blockquote>
+<p>HDD 是机械式的，依赖于读/写头，使用时间长了会因磨损导致速度下降。而 SSD 没有活动部件，依赖电子方式读写数据（类似于 RAM），因此速度更快。</p>
+</blockquote>
+<hr />
+<h2 id="随机存储器ram"><a class="header" href="#随机存储器ram">随机存储器（RAM）</a></h2>
+<p>随机存储器也用于存储信息，但其容量通常远小于硬盘。RAM 的容量范围通常在 1 GB 到 128 GB 之间，因为 RAM 的价格比硬盘空间贵得多。其优点是，读取和写入 RAM 的速度比硬盘快得多。例如，将 1 MB 数据写入 RAM 可能需要百万分之一秒（微秒），而写入硬盘则可能需要千分之一秒（毫秒）。</p>
+<blockquote>
+<p>注意：这些数字只是粗略估计，硬件技术进步可能会改变实际数值。</p>
+</blockquote>
+<p>RAM 存储的是你运行的应用程序，包括程序分配的变量。RAM 被称为“易失性内存”，意味着一旦计算机关闭，数据就会被清除。因此，在关机前将工作保存到硬盘非常重要。</p>
+<p>需要注意的是，RAM 和硬盘之间不能直接通信，它们依赖 CPU 来实现数据传输。</p>
+<hr />
+<h2 id="中央处理器cpu"><a class="header" href="#中央处理器cpu">中央处理器（CPU）</a></h2>
+<p>中央处理器（CPU）是 RAM 和硬盘之间的中介，也被称为计算机的“大脑”。它负责从 RAM 和硬盘读取/写入数据。</p>
+<p>例如，当你编写代码并运行时，代码被翻译成一组存储在 RAM 中的二进制指令。CPU 读取并执行这些指令，可能需要操作存储在 RAM 或硬盘中的数据。例如，打开一个文件并逐行读取内容就是从硬盘读取数据的过程。</p>
+<p>所有的计算操作（如加法、减法、乘法等）都在 CPU 中进行，通常在毫秒内完成。CPU 从 RAM 中获取指令，解码这些指令并执行解码后的指令。在最低层次，这些指令都是以字节的形式表示的。</p>
+<p>CPU 还包含一个高速缓存（cache）。高速缓存是一种非常快速的内存，与 CPU 芯片集成在一起。</p>
+<hr />
+<h2 id="高速缓存caches"><a class="header" href="#高速缓存caches">高速缓存（Caches）</a></h2>
+<p>大多数 CPU 都配备 L1、L2 和 L3 缓存，这些是物理组件，比 RAM 快得多，但只能存储少量数据（通常为 KB 或几十 MB）。</p>
+<p>每当需要读取数据时，缓存会先被检查。如果所需数据存在缓存中且未被修改，则会直接从缓存中获取，而不是从 RAM 或硬盘读取。读写缓存的速度远快于 RAM 和硬盘。</p>
+<p>缓存的概念不仅适用于计算机架构，还广泛应用于其他领域。例如，网页浏览器通过缓存常访问的网页（包括 HTML、CSS、JavaScript 和图像等）来加快加载速度。</p>
+<blockquote>
+<p>CPU 中的缓存速度快，不仅因为其靠近处理器，还因为它使用了静态随机存储器（SRAM）。</p>
+</blockquote>
+<hr />
+<h2 id="摩尔定律moores-law"><a class="header" href="#摩尔定律moores-law">摩尔定律（Moore's Law）</a></h2>
+<p>摩尔定律是一种观察结果，摩尔定律的定义归纳起来，主要有以下三种版本：</p>
+<ol>
+<li>集成电路上可容纳的晶体管数目，约每隔 18 个月便增加一倍。</li>
+<li>微处理器的性能每隔 18 个月提高一倍，或价格下降一半。</li>
+<li>相同价格所买的电脑，性能每隔 18 个月增加一倍。</li>
+</ol>
+<p><img src="../image/system-2.png" alt="" /></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/1_application_architecture.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/1_application_architecture.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

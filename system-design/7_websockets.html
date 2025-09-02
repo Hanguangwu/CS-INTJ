@@ -1,0 +1,290 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>7_websockets - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="8-websocket"><a class="header" href="#8-websocket">8. WebSocket</a></h1>
+<p>在 web 开发的世界里，超文本传输协议（HTTP）一直是客户端与服务器之间通信的基石。然而，随着 Web 应用的发展，HTTP 的局限性变得越来越明显，尤其是在需要实时通信的场景中。本文将探讨这些局限性，并介绍 WebSocket，这一旨在解决 HTTP 缺陷的协议。</p>
+<h2 id="http-的局限性"><a class="header" href="#http-的局限性">HTTP 的局限性</a></h2>
+<p>HTTP 是一种无状态协议，主要用于传输超媒体文档，如 HTML。它基于请求-响应周期工作，即客户端向服务器发送请求，服务器返回请求的数据。虽然这种方式适用于大多数 Web 应用，但在需要持续、实时通信的场景中，如即时聊天应用，它的表现就显得不足了。</p>
+<p><strong>HTTP 的主要局限性：</strong></p>
+<ul>
+<li><strong>无状态性：</strong> 每个 HTTP 请求都是独立的，意味着服务器不会在请求之间保留信息。这使得持续通信变得非常困难。</li>
+<li><strong>轮询：</strong> 为了模拟实时通信，HTTP 需要频繁的轮询，即客户端反复发送请求以检查是否有新数据。这种做法效率低下，并可能导致不必要的网络流量。</li>
+<li><strong>延迟：</strong> 轮询间隔可能导致接收新数据时出现延迟，这在实时应用中是不可接受的。</li>
+</ul>
+<h2 id="websocket实时通信的解决方案"><a class="header" href="#websocket实时通信的解决方案">WebSocket：实时通信的解决方案</a></h2>
+<p>WebSocket 是建立在 <strong>互联网协议（IP）</strong> 和 <strong>传输控制协议（TCP）</strong> 之上的一种协议，提供全双工通信通道，通过一个单一的、长久保持的连接，允许数据双向流动。与 HTTP 不同，WebSocket 允许数据在两个方向上自由流动，而不需要客户端反复发送请求。</p>
+<p><strong>WebSocket 的主要特点：</strong></p>
+<ul>
+<li><strong>持久连接：</strong> 在初始握手完成后，WebSocket 连接保持打开状态，实现客户端与服务器之间的持续数据交换。</li>
+<li><strong>双向通信：</strong> 数据可以同时发送和接收，这使得 WebSocket 非常适合实时应用，如聊天系统和实时动态信息流。</li>
+<li><strong>低延迟：</strong> 由于连接是持久的，因此数据传输的延迟非常小，确保实时更新。</li>
+</ul>
+<h2 id="使用案例"><a class="header" href="#使用案例">使用案例</a></h2>
+<p>为了理解 WebSocket 的优势，我们以聊天应用为例。在典型的基于 HTTP 的设置中，客户端需要定期向服务器轮询，以检查是否有新消息。这种做法不仅增加了延迟，还因为不断开关连接而消耗更多资源。</p>
+<p>使用 WebSocket 后，流程变得更加简化：</p>
+<ol>
+<li><strong>WebSocket 握手：</strong> 客户端发起 HTTP 请求，建立 WebSocket 连接。如果成功，服务器响应状态码 <code>101 Switching Protocols</code>，将连接升级为 WebSocket。</li>
+<li><strong>持久连接：</strong> 一旦建立，WebSocket 连接将保持打开，允许服务器实时推送新消息到客户端。</li>
+<li><strong>实时通信：</strong> 客户端与服务器可以持续交换消息，无需反复建立连接。</li>
+</ol>
+<pre><code class="language-python"># WebSocket 连接示例（Python）
+import asyncio
+import websockets
+
+async def chat():
+    uri = "ws://localhost:8000"
+    async with websockets.connect(uri) as websocket:
+        # 发送消息
+        await websocket.send("Hello, Server!")
+        # 接收响应
+        response = await websocket.recv()
+        print(f"Received: {response}")
+
+asyncio.get_event_loop().run_until_complete(chat())
+</code></pre>
+<h2 id="websocket-握手和通信流图示"><a class="header" href="#websocket-握手和通信流图示">WebSocket 握手和通信流图示</a></h2>
+<pre><code>+--------+       HTTP 请求       +--------+
+|  客户端 | -------------------&gt; | 服务器  |
++--------+                      +--------+
+    |                                |
+    |       HTTP 101 切换协议         |
+    | &lt;----------------------------- |
+    |                                |
+    |       WebSocket 连接建立        |
+    | &lt;----------------------------&gt; |
+    |           双向数据流             |
+    |                                |
+</code></pre>
+<h2 id="相关链接"><a class="header" href="#相关链接">相关链接</a></h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API">MDN Web Docs 关于 WebSocket</a></li>
+<li><a href="https://tools.ietf.org/html/rfc6455">WebSocket 协议规范</a></li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/6_http.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/8_api_paradigms.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/6_http.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/8_api_paradigms.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>2_design_requirements - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="3-核心概念与指标"><a class="header" href="#3-核心概念与指标">3. 核心概念与指标</a></h1>
+<p>设计大型系统无论是在实际应用中，还是在系统设计面试中都至关重要。主要目标是构建能够高效解决复杂问题的系统，同时在权衡各种取舍的过程中做出最佳选择。与依赖记忆的常规技术话题不同，系统设计更强调理解取舍，并通过深思熟虑的决策，构建健壮且可扩展的架构。本文将探讨系统设计的核心要素，包括数据的传输、存储、转换，以及可用性和可靠性等关键指标。</p>
+<hr />
+<h2 id="系统设计的核心概念"><a class="header" href="#系统设计的核心概念">系统设计的核心概念</a></h2>
+<h3 id="1-数据传输moving-data"><a class="header" href="#1-数据传输moving-data">1. 数据传输（Moving Data）</a></h3>
+<p>系统设计的核心在于数据的传输，无论是单机内部（例如 RAM 和 CPU 之间），还是跨多台机器、数据中心，甚至全球分布的网络。数据传输并非总是简单易行的，特别是在处理网络延迟、带宽限制以及传输可靠性时。高效的数据传输是设计可扩展系统的关键。</p>
+<hr />
+<h3 id="2-数据存储storing-data"><a class="header" href="#2-数据存储storing-data">2. 数据存储（Storing Data）</a></h3>
+<p>数据存储需要根据持久性、速度和扩展性需求选择合适的存储机制。例如：</p>
+<ul>
+<li><strong>RAM</strong>：速度快但不持久，一旦断电或重启数据会丢失。</li>
+<li><strong>磁盘存储</strong>：持久但速度较慢，适合需要经受系统崩溃的数据。</li>
+</ul>
+<p>在大型系统中，数据可能存储于数据库、Blob 存储、文件系统或分布式文件系统中，每种存储方式都有其取舍。例如，数据库常用于结构化数据，而 Blob 存储更适合非结构化或大型二进制数据。</p>
+<hr />
+<h3 id="3-数据转换transforming-data"><a class="header" href="#3-数据转换transforming-data">3. 数据转换（Transforming Data）</a></h3>
+<p>数据转换指对数据进行处理，以获取有意义的见解或执行具体操作。这可能包括汇总日志以计算成功率、对视频进行编码以便存储，或处理大型数据集生成报告。绝大多数应用（如 YouTube 或 Twitter）都围绕着三个基本操作：数据传输、存储和转换。</p>
+<hr />
+<h2 id="系统设计的关键指标"><a class="header" href="#系统设计的关键指标">系统设计的关键指标</a></h2>
+<h3 id="1-可用性availability"><a class="header" href="#1-可用性availability">1. 可用性（Availability）</a></h3>
+<p>可用性衡量系统的运行和可访问程度，通常以百分比表示：</p>
+<p><code>Availability = 正常运行时间 Uptime / (正常运行时间 Uptime + 停机时间 Downtime)</code></p>
+<p>例如，如果一个系统每天有 23 小时可用，其可用性约为 96%。可用性通常以“几个 9”表示：</p>
+<ul>
+<li><strong>99%（两个 9）</strong>：每年约 3.65 天的停机时间。</li>
+<li><strong>99.9%（三个 9）</strong>：每年约 8.76 小时的停机时间。</li>
+<li><strong>99.99%（四个 9）</strong>：每年约 52.56 分钟的停机时间。</li>
+<li><strong>99.999%（五个 9）</strong>：每年约 5.26 分钟的停机时间。</li>
+</ul>
+<p>对于关键服务（如在线商店），高可用性至关重要，因为停机会导致严重的收入损失。</p>
+<hr />
+<h3 id="2-可靠性容错性和冗余reliability-fault-tolerance-and-redundancy"><a class="header" href="#2-可靠性容错性和冗余reliability-fault-tolerance-and-redundancy">2. 可靠性、容错性和冗余（Reliability, Fault Tolerance, and Redundancy）</a></h3>
+<ul>
+<li><strong>可靠性</strong>：指系统在指定时间内无故障运行的概率。与可用性不同，可靠性不仅要求系统可访问，还要求其始终正确执行预期功能。</li>
+<li><strong>容错性</strong>：指系统在部分组件发生故障时仍能正常运行的能力。容错系统可以在硬件故障、软件缺陷或其他意外情况下保持运行。</li>
+<li><strong>冗余</strong>：通过增加额外组件（如备用服务器）以提高可靠性和容错性。例如，使用多台服务器执行相同任务，如果一台服务器发生故障，其他服务器可以接管，减少单点故障的风险。</li>
+</ul>
+<hr />
+<h3 id="3-吞吐量throughput"><a class="header" href="#3-吞吐量throughput">3. 吞吐量（Throughput）</a></h3>
+<p>吞吐量衡量系统处理任务的速度，通常以每秒操作数表示（例如，每秒请求数或每秒查询数）。对于处理大规模数据或请求的系统来说，高吞吐量是必要的。可以通过以下方式提升吞吐量：</p>
+<ul>
+<li><strong>垂直扩展（Vertical Scaling）</strong>：增加单台服务器的 CPU、RAM 或磁盘容量。简单但有物理限制。</li>
+<li><strong>水平扩展（Horizontal Scaling）</strong>：增加服务器数量以分担负载。灵活性更高，但需要解决负载均衡和数据一致性问题。</li>
+</ul>
+<hr />
+<h3 id="4-负载均衡与扩展策略load-balancing-and-scaling-strategies"><a class="header" href="#4-负载均衡与扩展策略load-balancing-and-scaling-strategies">4. 负载均衡与扩展策略（Load Balancing and Scaling Strategies）</a></h3>
+<p>负载均衡是将传入请求均匀分配到多台服务器上的关键方法，确保没有单台服务器成为瓶颈。常见策略包括：</p>
+<ul>
+<li><strong>轮询（Round-Robin）</strong>：按顺序分配请求。</li>
+<li><strong>最少连接（Least Connections）</strong>：优先将请求分配给当前负载较低的服务器。</li>
+<li><strong>IP 哈希（IP Hash）</strong>：基于请求者的 IP 地址分配服务器。</li>
+</ul>
+<p>有效的负载均衡可以提高可用性和可靠性，避免过载并优化流量分布。</p>
+<hr />
+<p>系统设计是一门注重权衡的学科，核心在于对多种取舍的深思熟虑。无论是数据的传输、存储和转换，还是对可用性、可靠性和吞吐量的优化，每一项决策都会显著影响系统的整体性能和弹性。通过理解这些核心概念和指标，工程师能够设计出满足用户和业务需求的健壮系统。记住，成功的系统设计并非寻找完美的解决方案，而是通过周密的折衷和持续的优化，不断改进设计以适应实际需求。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/1_application_architecture.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/3_networking_basics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/1_application_architecture.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/3_networking_basics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>22_back_of_the_envelope_estimation - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="2-粗略估算"><a class="header" href="#2-粗略估算">2. 粗略估算</a></h1>
+<p>在系统设计面试中，有时会被要求估算性能要求或系统容量，这些通常是通过思维实验和常见的性能数据进行估算的。（by Jeff Dean - Google 资深工程师）</p>
+<p>要有效地进行这种估算，有一些机制是我们需要了解的。</p>
+<h2 id="二的幂"><a class="header" href="#二的幂">二的幂</a></h2>
+<p>数据量可能非常庞大，但计算归结为基础的数学。</p>
+<p>为了进行精确计算，您需要了解二的幂，它与给定的数据单位对应：</p>
+<ul>
+<li>2^10 == ~1000 == 1kb</li>
+<li>2^20 == ~1 百万 == 1mb</li>
+<li>2^30 == ~10 亿 == 1gb</li>
+<li>2^40 == ~1 万亿 == 1tb</li>
+<li>2^50 == ~1 千万亿 == 1pb</li>
+</ul>
+<h2 id="每个程序员应了解的延迟数值"><a class="header" href="#每个程序员应了解的延迟数值">每个程序员应了解的延迟数值</a></h2>
+<p>有一个广为人知的表格，列出了典型计算机操作的持续时间，由 Jeff Dean 创建。</p>
+<p>由于硬件的改进，这些数值可能略显过时，但它们仍然提供了操作之间的相对度量：</p>
+<ul>
+<li>L1 缓存访问 == 0.5ns</li>
+<li>分支预测错误 == 5ns</li>
+<li>L2 缓存访问 == 7ns</li>
+<li>互斥锁的锁定/解锁 == 100ns</li>
+<li>主内存访问 == 100ns</li>
+<li>压缩 1kb == 10,000ns == 10 微秒</li>
+<li>通过 1gbps 网络发送 2kb == 20,000ns == 20 微秒</li>
+<li>从内存中顺序读取 1mb == 250 微秒</li>
+<li>同一数据中心的往返 == 500 微秒</li>
+<li>硬盘寻址 == 10 毫秒</li>
+<li>从网络顺序读取 1mb == 10 毫秒</li>
+<li>从硬盘顺序读取 1mb == 30 毫秒</li>
+<li>从加利福尼亚发送数据包到荷兰再返回加利福尼亚 == 150 毫秒</li>
+</ul>
+<p>一个很好的可视化图：</p>
+<p><img src="../image/system-design-22.png" alt="latency-numbers-visu" /></p>
+<p>从上述数值中可以得出一些结论：</p>
+<ul>
+<li>内存很快，硬盘很慢</li>
+<li>如果可能，避免硬盘寻址</li>
+<li>压缩通常很快</li>
+<li>如果可能，发送数据前先压缩</li>
+<li>数据中心的往返延迟较贵</li>
+</ul>
+<h2 id="可用性数值"><a class="header" href="#可用性数值">可用性数值</a></h2>
+<p>高可用性 == 系统持续可操作的能力。换句话说，就是最小化停机时间。</p>
+<p>通常，服务的可用性目标在 99%到 100%之间。</p>
+<p>SLA（服务水平协议）是服务提供商和客户之间的正式协议。它正式定义了您的服务需要支持的正常运行时间水平。</p>
+<p>云服务提供商通常将其正常运行时间定为 99.9%或更高。例如，AWS EC2 的 SLA 为 99.99%。</p>
+<p>以下是不同 SLA 下允许的停机时间总结：</p>
+<p><img src="../image/system-design-23.png" alt="sla-chart" /></p>
+<h2 id="示例---估算-twitter-的-qps-和存储需求"><a class="header" href="#示例---估算-twitter-的-qps-和存储需求">示例 - 估算 Twitter 的 QPS 和存储需求</a></h2>
+<p>假设：</p>
+<ul>
+<li>3 亿月活跃用户（MAU）</li>
+<li>50%的用户每天使用 Twitter</li>
+<li>用户平均每天发布 2 条推文</li>
+<li>10%的推文包含媒体</li>
+<li>数据存储 5 年</li>
+</ul>
+<p>估算：</p>
+<ul>
+<li>写入请求每秒（RPS）估算：
+<ul>
+<li>(150 百万 * 2) / (24 小时 * 60 分钟 * 60 秒) = 每秒 3400-3600 条推文</li>
+<li>峰值=7000TPS</li>
+</ul>
+</li>
+<li>媒体存储量估算：
+<ul>
+<li>每天媒体文件存储量 300 百万 * 10% == 30 百万</li>
+<li>如果假设每个媒体文件为 1MB -&gt; 30 百万 * 1MB = 每天 30TB</li>
+<li>5 年后 -&gt; 30TB * 365 * 5 == 55PB</li>
+</ul>
+</li>
+<li>推文存储估算：
+<ul>
+<li>1 条推文：64 字节 ID + 140 字节文本 + 1000 字节元数据 == 1MB</li>
+<li>每天写入推文：3500 * 60 * 60 * 24 = 302MB</li>
+<li>5 年后 -&gt; 302MB * 365 * 5 == 551GB</li>
+</ul>
+</li>
+</ul>
+<h2 id="提示"><a class="header" href="#提示">提示</a></h2>
+<p>粗略估算关注的是过程，而非结果。面试官可能会测试你的问题解决能力。</p>
+<p>一些提示供您参考：</p>
+<ul>
+<li>四舍五入和近似——不要试图计算 99987/9.1，而是四舍五入为 100000/10，这样更容易计算。</li>
+<li>在进行估算之前，先写下您的假设</li>
+<li>明确标记单位，写作 5MB，而不是仅写 5。</li>
+<li>常见的估算问题——QPS（每秒查询次数）、峰值 QPS、存储、缓存、服务器数量。</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/21_a_framework_for_system_design_interviews.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/23_scale_from_zero_to_millions_of_users.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/21_a_framework_for_system_design_interviews.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/23_scale_from_zero_to_millions_of_users.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>1_application_architecture - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="2-应用程序架构"><a class="header" href="#2-应用程序架构">2. 应用程序架构</a></h1>
+<p>在本文中，我们将高层次地概述一个生产级应用程序的架构。这将为后续内容打下基础，帮助我们深入了解每个组件的细节。</p>
+<p>在生产环境中的应用程序架构中，各种组件协同工作以创建一个健壮的系统。虽然这里我们会对这些组件进行简单介绍，但在后续章节中，我们将详细探讨每个组件。</p>
+<p><img src="../image/system-3.png" alt="" /></p>
+<hr />
+<h2 id="从开发者的视角"><a class="header" href="#从开发者的视角">从开发者的视角</a></h2>
+<p>从开发者的视角出发，可以更容易理解应用程序架构。开发者编写代码后将其<strong>部署</strong>到一个<strong>服务器</strong>上。这里我们暂且定义<strong>服务器</strong>为处理来自其他计算机请求的计算机。服务器需要<strong>持久性存储</strong>来保存应用程序的数据。尽管服务器可能内置存储设备，但其存储容量通常有限，因此服务器会通过<strong>网络</strong>与外部存储系统（例如数据库或云存储）进行通信。</p>
+<hr />
+<h2 id="从用户的视角"><a class="header" href="#从用户的视角">从用户的视角</a></h2>
+<p>用户通常是通过网页浏览器发出请求的人。在这种情况下，网页浏览器就是向服务器发出请求的<strong>客户端</strong>。</p>
+<p>当用户希望使用一个前端功能时，服务器会响应所需的 JavaScript/HTML/CSS 代码，这些代码会被编译并展示给用户。但是，如果用户数量激增，单一服务器可能无法同时处理所有请求。这时，瓶颈可能会出现在服务器的 RAM 或 CPU 上。为了在处理多个用户请求时保持性能，我们需要对服务器进行扩展。</p>
+<hr />
+<h2 id="扩展服务器"><a class="header" href="#扩展服务器">扩展服务器</a></h2>
+<p>为了处理更多请求，一个简单的方法是增加服务器的 RAM 或升级拥有更多核心和更高频率的 CPU。然而，每台计算机的升级都是有限度的。对同一台计算机进行升级被称为<strong>垂直扩展</strong>（vertical scaling）。</p>
+<p>另一种方法是部署多台服务器运行同一套代码，并将用户请求分配到这些服务器中。这样，所有用户不会同时访问一台服务器，保证每台服务器的响应速度。同时，如果某台服务器宕机，我们可以将流量引导至其他服务器。这种方法被称为<strong>水平扩展</strong>（horizontal scaling）。</p>
+<p>通常，在大型系统中我们更倾向于水平扩展，因为它更强大，并且可以使用普通硬件（价格相对便宜的标准硬件）实现。然而，水平扩展也需要更多的工程设计，因为我们需要确保服务器之间能够相互通信，并且用户请求能够均匀分配。</p>
+<p>对于简单的应用程序而言，垂直扩展可能足够且实现更容易。例如，亚马逊 Prime Video 的某些服务就从微服务架构迁移回了单体架构【<a href="https://www.primevideotech.com/video-streaming/scaling-up-the-prime-video-audio-video-monitoring-service-and-reducing-costs-by-90">来源</a>】。</p>
+<blockquote>
+<p>但如果有多台服务器，如何决定用户的请求分配给哪台服务器呢？这就需要<strong>负载均衡器</strong>（load balancer）。负载均衡器会将传入的请求均匀分配到一组服务器中。</p>
+</blockquote>
+<p>此外，还需要注意，服务器通常并非孤立存在。它们很可能通过 API 与外部服务器交互。例如，<code>google.com</code> 网站通过 API 与 Stripe 等服务进行通信。</p>
+<hr />
+<h2 id="日志与指标"><a class="header" href="#日志与指标">日志与指标</a></h2>
+<p>服务器通常有<strong>日志服务</strong>，用于记录所有活动。这些日志可以写入到同一台服务器，但为了提高可靠性，日志通常会写到另一台外部服务器。</p>
+<p>日志为开发者提供了请求执行情况的记录，例如是否有错误发生，或服务器崩溃前发生了什么。但是，日志无法提供完整的系统信息。例如，如果 RAM 成为了服务器的瓶颈，或者 CPU 资源限制了请求的处理效率，我们需要一个<strong>指标服务</strong>（metrics service）。指标服务会从服务器环境中的不同来源收集数据，例如 CPU 使用率、网络流量等，帮助开发者了解服务器行为并识别潜在瓶颈。</p>
+<hr />
+<h2 id="警报alerts"><a class="header" href="#警报alerts">警报（Alerts）</a></h2>
+<p>作为开发者，我们并不希望一直检查指标是否有异常行为。这类似于每隔几分钟检查一次手机是否有新通知。更理想的方法是收到推送通知。当某个指标未达到预期目标时，可以设置警报以通知开发者。例如，如果 100% 的用户请求都成功响应，我们可以设置一个警报，当成功率下降到 95% 时收到通知。</p>
+<hr />
+<p>上述内容是一个初步介绍，而应用程序架构的内容远不止于此。例如，这些组件是如何相互通信的？它们需要遵守什么协议？这些协议是否有优化的可能？这些组件很可能分布在不同的计算机上，因此需要通过网络进行交互。我们将在后续章节中详细讨论这些问题。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/0_computer_architecture.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/2_design_requirements.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/0_computer_architecture.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/2_design_requirements.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

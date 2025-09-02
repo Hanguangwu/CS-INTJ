@@ -1,0 +1,323 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>20_map_reduce - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="21-map-reduce"><a class="header" href="#21-map-reduce">21. Map Reduce</a></h1>
+<h2 id="什么是-mapreduce"><a class="header" href="#什么是-mapreduce">什么是 MapReduce？</a></h2>
+<p><strong>MapReduce</strong> 是一种编程模型和处理框架，专门设计用于处理大规模数据集。由 Google 在 2004 年提出并在论文中详细阐述，MapReduce 通过简单的 Map 和 Reduce 两个阶段，允许开发者用简单的代码处理分布式计算任务，同时由框架处理数据的分割、分发和容错。</p>
+<p>其核心思想是将数据分割为小块，分布式地进行计算，最终合并结果。MapReduce 的设计目标是使开发者无需担心并行化、分布式计算细节和硬件故障，从而专注于计算逻辑。</p>
+<h2 id="mapreduce-的步骤"><a class="header" href="#mapreduce-的步骤">MapReduce 的步骤</a></h2>
+<p><img src="../image/system-28.png" alt="" /></p>
+<ol>
+<li>
+<p><strong>Input（输入）</strong><br />
+数据集被分割成多个小数据块，存储在分布式文件系统（如 HDFS）中。</p>
+</li>
+<li>
+<p><strong>Split（分割）</strong><br />
+数据分为独立的输入片段，每个片段分配给一个 Map Task 进行处理。</p>
+</li>
+<li>
+<p><strong>Map（映射）</strong><br />
+每个 Map Task 读取一个数据片段并执行用户定义的 Map 函数，将原始数据转换为**键值对（key-value pairs）**形式。例如，在单词计数任务中，Map 阶段会将文本分割成类似 <code>(word, 1)</code> 的键值对。</p>
+</li>
+<li>
+<p><strong>Shuffle（分组）</strong><br />
+中间结果按键分类和分组，将相同键的所有键值对发送到同一个 Reduce Task。</p>
+</li>
+<li>
+<p><strong>Reduce（归约）</strong><br />
+每个 Reduce Task 执行用户定义的 Reduce 函数，将同一键的所有值归约为最终结果。例如，将 <code>(word, [1, 1, 1])</code> 转换为 <code>(word, count)</code>。</p>
+</li>
+<li>
+<p><strong>Finalize（最终输出）</strong><br />
+Reduce Task 的输出写入分布式文件系统或数据库中，供后续使用。</p>
+</li>
+</ol>
+<h3 id="示例单词计数"><a class="header" href="#示例单词计数">示例：单词计数</a></h3>
+<p>假设我们需要统计一批文本文件中每个单词的出现次数（Word Count），MapReduce 的工作流程如下：</p>
+<p><img src="../image/system-29.png" alt="" /></p>
+<ul>
+<li><strong>Input 阶段</strong>：输入数据 <code>"Dear Bear River", "Car Car River", "Dear Car Bear"</code></li>
+<li><strong>Split 阶段</strong>：将数据分为独立的输入片段，每个片段分配给一个 Map Task</li>
+<li><strong>Map 阶段</strong>：将文本分割成键值对，如 Map Task 0 输出键值对：<code>(Dear, 1), (Bear, 1), (River, 1)</code>。</li>
+<li><strong>Shuffle 阶段</strong>：将键值对按键分组，将相同键的所有键值对发送到同一个 Reduce Task：<code>(Bear, [1, 1])</code>, <code>(Car, [1, 1, 1])</code>, <code>(Dear, [1, 1])</code>, <code>(River, [1, 1])</code>。</li>
+<li><strong>Reduce 阶段</strong>：每个 Reduce Task 执行 Reduce 函数,将同一键的所有值累加：<code>(Bear, 2)</code>, <code>(Car, 3)</code>, <code>(Dear, 2)</code>, <code>(River, 2)</code>。</li>
+<li><strong>Finalize 阶段</strong>：将 Reduce Task 的输出结果写入数据库。</li>
+</ul>
+<h2 id="应用场景"><a class="header" href="#应用场景">应用场景</a></h2>
+<p>MapReduce 擅长解决需要处理<strong>大规模、分布式数据</strong>的任务，特别是在以下场景中表现出色：</p>
+<ol>
+<li><strong>日志分析</strong>：分析和处理分布式系统生成的大量日志文件。</li>
+<li><strong>文本处理</strong>：如倒排索引生成、文本搜索、自然语言处理等。</li>
+<li><strong>数据转换</strong>：从原始格式转换为结构化格式。</li>
+<li><strong>机器学习</strong>：如聚类、统计计算、训练模型等。</li>
+<li><strong>图计算</strong>：如 PageRank 算法。</li>
+</ol>
+<h2 id="优势"><a class="header" href="#优势">优势</a></h2>
+<ol>
+<li>
+<p><strong>简化分布式计算</strong><br />
+开发者只需关注 Map 和 Reduce 函数的逻辑，复杂的并行化和容错由框架负责。</p>
+</li>
+<li>
+<p><strong>高扩展性</strong><br />
+可扩展到数千台机器处理 PB 级数据。</p>
+</li>
+<li>
+<p><strong>容错能力</strong><br />
+自动处理任务失败，通过重新调度未完成的任务保证计算的可靠性。</p>
+</li>
+<li>
+<p><strong>成本效益</strong><br />
+使用普通硬件的分布式集群即可处理海量数据。</p>
+</li>
+<li>
+<p><strong>通用性</strong><br />
+适用于各种数据处理任务，包括结构化和非结构化数据。</p>
+</li>
+</ol>
+<h2 id="局限性"><a class="header" href="#局限性">局限性</a></h2>
+<ol>
+<li>
+<p><strong>延迟较高</strong>：<br />
+对于实时处理任务（如流式处理），MapReduce 的批处理模式不够高效。</p>
+</li>
+<li>
+<p><strong>开发复杂性</strong>：<br />
+尽管简化了并行化，但复杂任务仍需处理许多中间数据格式和步骤。</p>
+</li>
+<li>
+<p><strong>迭代效率低</strong>：<br />
+在需要多次迭代（如机器学习）的场景中，每次迭代都需重新读写文件，效率较低。</p>
+</li>
+</ol>
+<h2 id="总结"><a class="header" href="#总结">总结</a></h2>
+<p>MapReduce 是一种简洁但强大的编程模型，通过分而治之的方法，使得处理海量数据变得简单可扩展。尽管随着 Spark 等新框架的兴起，其使用率有所下降，但在一些批处理场景中仍然有着广泛的应用价值。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/19_message_queues.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/21_a_framework_for_system_design_interviews.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/19_message_queues.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/21_a_framework_for_system_design_interviews.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

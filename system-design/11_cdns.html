@@ -1,0 +1,357 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>11_cdns - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="12-cdn"><a class="header" href="#12-cdn">12. CDN</a></h1>
+<p>内容分发网络（Content Delivery Network，简称 CDN）是一种分布式的服务器网络，旨在提高内容传输的效率、可用性和可靠性。CDN 通过在全球范围内分布的节点缓存内容，将数据传递到离用户最近的节点，从而加速用户访问并提升稳定性。</p>
+<h2 id="cdn-的工作原理"><a class="header" href="#cdn-的工作原理">CDN 的工作原理</a></h2>
+<p>CDN 的核心机制在客户端（用户）与服务器（源站）之间充当中介，将静态资源从源服务器分发到全球的边缘节点，通过缓存加速资源访问。用户请求时，CDN 会根据用户的位置、服务器负载等因素选择最佳节点提供内容。这种方式显著降低了延迟，并减少了源站的负载。</p>
+<h3 id="交互流程"><a class="header" href="#交互流程">交互流程</a></h3>
+<ol>
+<li>
+<p><strong>内容缓存</strong>：静态内容（如 HTML 页面、CSS 文件、图片和视频）会预先缓存在边缘节点。</p>
+</li>
+<li>
+<p><strong>智能路由</strong>：利用 DNS 或 HTTP 重定向技术，将用户请求引导到最优的边缘服务器，而不是直接到达源站。</p>
+</li>
+<li>
+<p><strong>CDN 边缘节点处理请求</strong>：CDN 检查本地缓存，判断是否存在对应资源：</p>
+<ul>
+<li><strong>缓存命中（Cache Hit）</strong>：所需资源已在 CDN 节点缓存，则直接返回缓存内容。</li>
+<li><strong>缓存未命中（Cache Miss）</strong>：边缘节点未缓存所需内容时，它会向源服务器请求（<strong>回源机制</strong>），并将获取的内容缓存以备后续使用。</li>
+</ul>
+</li>
+<li>
+<p><strong>源站响应</strong>：如果 CDN 向源站请求资源，源站会根据 HTTP Header 指定的规则返回数据，并附带缓存策略。</p>
+</li>
+<li>
+<p><strong>缓存更新与传递</strong>：CDN 根据源站返回的 HTTP Header 决定如何缓存、缓存多长时间，以及是否需要立即更新缓存。</p>
+</li>
+</ol>
+<h3 id="关键-http-header"><a class="header" href="#关键-http-header">关键 HTTP Header</a></h3>
+<p>CDN 判断是否缓存内容以及缓存策略的核心依据是 HTTP 响应头中的特定字段：</p>
+<ol>
+<li>
+<p><strong>Cache-Control</strong></p>
+<ul>
+<li>定义缓存行为的主要字段。</li>
+<li>常见指令：
+<ul>
+<li><code>public</code>：内容可被任何缓存节点（包括 CDN 和浏览器）存储。</li>
+<li><code>private</code>：内容仅供客户端缓存，CDN 不缓存。</li>
+<li><code>no-cache</code>：允许缓存但需每次向源站验证。</li>
+<li><code>max-age=seconds</code>：缓存内容的最长有效时间。</li>
+<li><code>must-revalidate</code>：缓存到期后必须向源站验证。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Expires</strong></p>
+<ul>
+<li>指定内容过期时间的绝对值，优先级低于 <code>Cache-Control</code>。</li>
+</ul>
+</li>
+<li>
+<p><strong>ETag</strong></p>
+<ul>
+<li>内容唯一标识符，用于验证缓存内容是否已更改。</li>
+<li>CDN 可通过比对 <code>ETag</code> 判断是否需要重新缓存。</li>
+</ul>
+</li>
+<li>
+<p><strong>Last-Modified</strong></p>
+<ul>
+<li>内容最后修改时间。</li>
+<li>与 <code>If-Modified-Since</code> 结合使用，当内容未更改时，返回 304 状态码，无需重新下载。</li>
+</ul>
+</li>
+<li>
+<p><strong>Vary</strong></p>
+<ul>
+<li>决定缓存内容的多样化。</li>
+<li>如 <code>Vary: User-Agent</code> 表示根据用户代理（浏览器类型）存储不同的版本。</li>
+</ul>
+</li>
+</ol>
+<h3 id="缓存交互示例"><a class="header" href="#缓存交互示例">缓存交互示例</a></h3>
+<p>以下是一次完整的 CDN 缓存交互流程示例：</p>
+<ol>
+<li>
+<p><strong>首次访问：</strong></p>
+<ul>
+<li>客户端请求资源，CDN 缓存未命中。</li>
+<li>CDN 向源站发起请求，源站返回资源并附加 <code>Cache-Control: max-age=3600</code>。</li>
+<li>CDN 缓存资源，返回给客户端。</li>
+</ul>
+</li>
+<li>
+<p><strong>缓存命中：</strong></p>
+<ul>
+<li>在 <code>max-age</code> 期限内，客户端请求直接由 CDN 返回缓存内容，无需访问源站。</li>
+</ul>
+</li>
+<li>
+<p><strong>缓存验证：</strong>
+当缓存到期（超过 <code>max-age</code>）或 <code>Cache-Control: no-cache</code> 指定时：</p>
+<ul>
+<li>CDN 使用 <code>If-None-Match</code>（基于 <code>ETag</code>）或 <code>If-Modified-Since</code>（基于修改时间）向源站验证。</li>
+<li>如果内容未更改，源站返回 304 状态码；若已更改，返回新内容并更新缓存。</li>
+</ul>
+</li>
+</ol>
+<h2 id="cdn-的优势"><a class="header" href="#cdn-的优势">CDN 的优势</a></h2>
+<ol>
+<li>提高访问速度</li>
+</ol>
+<p>CDN 通过减少服务器到用户的物理距离和优化网络路径，显著提升内容加载速度。例如：</p>
+<ul>
+<li>静态资源从最近的节点加载。</li>
+<li>使用 HTTP/2、多路复用和压缩技术进一步优化传输。</li>
+</ul>
+<ol start="2">
+<li>减轻服务器压力</li>
+</ol>
+<p>通过缓存技术，CDN 能将大部分静态内容请求分流到边缘节点，从而降低源服务器的负载。通过在多个服务器之间分配流量，防止单点过载，确保高并发访问时的系统稳定性。</p>
+<ol start="3">
+<li>提升可靠性和可用性</li>
+</ol>
+<p>分布式架构能防止单点故障。当某个节点故障时，CDN 可自动将流量切换到其他健康节点，保证服务不中断。</p>
+<ol start="4">
+<li>抗流量攻击</li>
+</ol>
+<p>CDN 提供的分布式防护能够有效抵御 DDoS 攻击。它们通过流量分散和智能流量清洗机制保护源服务器。提供额外的安全层，保护源站点不被直接暴露。</p>
+<h2 id="cdn-的组件"><a class="header" href="#cdn-的组件">CDN 的组件</a></h2>
+<ol>
+<li><strong>边缘节点（Edge）</strong>：负责缓存并提供内容服务。</li>
+<li><strong>控制中心</strong>：管理内容分发策略和节点状态。</li>
+<li><strong>监控系统</strong>：实时监控流量、节点健康状况及性能。</li>
+<li><strong>源站（Origin）</strong>：内容的原始存储地，当缓存过期或未命中时提供内容。</li>
+</ol>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/10_caching.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/12_proxies_and_load_balancing.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/10_caching.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/12_proxies_and_load_balancing.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>16_replication_and_sharding - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="17-复制与分片"><a class="header" href="#17-复制与分片">17. 复制与分片</a></h1>
+<p>在分布式数据库系统中，<strong>复制</strong> 和 <strong>分片</strong> 是两种核心机制，它们通常结合使用，用于解决数据扩展性和可靠性的问题。</p>
+<ul>
+<li><strong>复制</strong>: 提高每个分片的可靠性、可用性和读取性能。</li>
+<li><strong>分片</strong>: 水平扩展数据存储能力，处理海量数据。</li>
+</ul>
+<h2 id="复制-replication"><a class="header" href="#复制-replication">复制 (Replication)</a></h2>
+<p>复制是将一份数据存储在多个节点上，确保数据高可用性，同时分担读写负载。根据不同场景，复制可以有以下策略：</p>
+<h3 id="1-主从模式-leader-followers-replication"><a class="header" href="#1-主从模式-leader-followers-replication">1. 主从模式 (Leader-Followers Replication)</a></h3>
+<p><img src="../image/system-13.png" alt="" /></p>
+<h4 id="工作方式"><a class="header" href="#工作方式">工作方式</a></h4>
+<p>数据写入主节点 (Leader)，然后同步到从节点 (Followers)。主节点支持读写操作，从节点仅支持读取。</p>
+<h4 id="更新方式"><a class="header" href="#更新方式">更新方式</a></h4>
+<ol>
+<li><strong>异步更新</strong>:
+<ul>
+<li><strong>特点</strong>: 主节点在写入后异步将更新推送到从节点。</li>
+<li><strong>优点</strong>: 高性能，低延迟。</li>
+<li><strong>缺点</strong>: 可能造成数据不一致。用户读取从节点时，可能获取到旧数据。</li>
+<li><strong>适用场景</strong>: 高并发读取的系统，如缓存服务。</li>
+</ul>
+</li>
+<li><strong>同步更新</strong>:
+<ul>
+<li><strong>特点</strong>: 每次写操作需要同步到所有从节点后才完成。</li>
+<li><strong>优点</strong>: 数据一致性强。</li>
+<li><strong>缺点</strong>: 显著增加延迟，影响写入性能。</li>
+<li><strong>适用场景</strong>: 数据一致性要求高的系统。</li>
+</ul>
+</li>
+</ol>
+<h4 id="优点"><a class="header" href="#优点">优点</a></h4>
+<ol>
+<li>提高读性能：从节点分担读请求，实现<strong>读扩展</strong>。</li>
+<li>提高可靠性：主节点故障时，从节点可以接管。</li>
+</ol>
+<h4 id="缺点"><a class="header" href="#缺点">缺点</a></h4>
+<p>单一主节点的写性能是瓶颈。</p>
+<hr />
+<h3 id="2-主主模式-leader-leader-replication"><a class="header" href="#2-主主模式-leader-leader-replication">2. 主主模式 (Leader-Leader Replication)</a></h3>
+<p><img src="../image/system-14.png" alt="" /></p>
+<h4 id="工作方式-1"><a class="header" href="#工作方式-1">工作方式</a></h4>
+<p>多个主节点同时负责读写操作，节点间同步更新。适用于跨地域分布的系统。</p>
+<h4 id="优点-1"><a class="header" href="#优点-1">优点</a></h4>
+<ol>
+<li>提高写性能：分布式写入，支持更多并发操作。</li>
+<li>跨地域服务：每个地区的用户访问就近的主节点，提高性能。</li>
+</ol>
+<h4 id="缺点-1"><a class="header" href="#缺点-1">缺点</a></h4>
+<ol>
+<li>数据冲突风险：两个主节点同时更新同一条记录可能导致数据不同步。</li>
+<li>高复杂性：需要额外的机制解决冲突（如时间戳或优先级规则）。</li>
+</ol>
+<h4 id="适用场景"><a class="header" href="#适用场景">适用场景</a></h4>
+<p>跨区域服务的全球应用，例如全球范围的电商或社交媒体。</p>
+<h2 id="分片-sharding"><a class="header" href="#分片-sharding">分片 (Sharding)</a></h2>
+<h3 id="1-分片的含义"><a class="header" href="#1-分片的含义">1. 分片的含义</a></h3>
+<p>分片是将大规模的数据按某种规则划分成多个部分，每部分称为一个<strong>分片 (Shard)</strong>，分布存储在不同节点上。分片的目的是实现数据的水平扩展，使系统能够存储更多数据并承载更高的并发量。</p>
+<hr />
+<h3 id="2-分片的策略"><a class="header" href="#2-分片的策略">2. 分片的策略</a></h3>
+<ol>
+<li>
+<p><strong>基于范围的分片 (Range-Based Sharding)</strong>:</p>
+<ul>
+<li><strong>原理</strong>: 根据某个字段的值范围划分数据。<br />
+例如，通过用户 ID，将 1-1000 分配到分片 A，1001-2000 分配到分片 B。</li>
+<li><strong>优点</strong>: 简单易实现，查询相邻范围数据时效率高。</li>
+<li><strong>缺点</strong>: 数据分布不均衡，某些范围可能产生热点问题。</li>
+<li><strong>示例</strong>:
+<pre><code>Shard A: 用户 ID 1 - 1000
+Shard B: 用户 ID 1001 - 2000
+</code></pre>
+</li>
+<li><strong>适用场景</strong>: 按地域、时间等有规律分布的数据。</li>
+</ul>
+</li>
+<li>
+<p><strong>基于哈希的分片 (Hash-Based Sharding)</strong>:</p>
+<ul>
+<li><strong>原理</strong>: 通过哈希函数将数据分布到各个分片，确保分布均匀。<br />
+例如：<code>shard = hash(user_id) % number_of_shards</code>。</li>
+<li><strong>优点</strong>: 数据分布均匀，避免热点问题。</li>
+<li><strong>缺点</strong>: 跨分片查询复杂，分片扩展时需要重新分布哈希值。</li>
+<li><strong>应用</strong>: 一致性哈希是这种分片策略的重要应用，用于动态扩展或收缩分片数量。</li>
+</ul>
+<p><strong>示例</strong>:</p>
+<pre><code class="language-text">用户 ID 23456 -&gt; Hash % 3 = 0 -&gt; Shard A
+用户 ID 78901 -&gt; Hash % 3 = 2 -&gt; Shard C
+</code></pre>
+</li>
+</ol>
+<hr />
+<h3 id="关系型数据库的分片挑战"><a class="header" href="#关系型数据库的分片挑战">关系型数据库的分片挑战</a></h3>
+<p>传统关系型数据库 (如 MySQL、Postgres) 不具备原生分片功能。需要根据应用逻辑实现分片时，需要特别关注以下问题：</p>
+<ol>
+<li><strong>跨分片查询</strong>: 涉及多个分片的数据需要合并结果，查询复杂度提高。</li>
+<li><strong>关系约束</strong>: 分片后，表间关系约束 (如外键) 无法直接支持，需要应用层逻辑维护。</li>
+</ol>
+<hr />
+<h2 id="总结"><a class="header" href="#总结">总结</a></h2>
+<p>分片和复制是分布式数据库设计中的基础技术：</p>
+<ul>
+<li>复制提高了数据的可靠性和高可用性，同时分担读请求压力。</li>
+<li>分片实现了系统水平扩展，支持海量数据存储和高并发处理。</li>
+<li>在实际应用中，需要根据业务需求权衡一致性、性能和复杂性，选择合适的策略。</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/15_nosql.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/17_cap_theorem.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/15_nosql.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/17_cap_theorem.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

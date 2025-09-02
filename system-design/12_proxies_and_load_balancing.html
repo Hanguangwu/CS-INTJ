@@ -1,0 +1,280 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>12_proxies_and_load_balancing - 架構師成長之路</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">架構師成長之路</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="13-代理与负载均衡"><a class="header" href="#13-代理与负载均衡">13. 代理与负载均衡</a></h1>
+<h2 id="代理proxy"><a class="header" href="#代理proxy">代理（Proxy）</a></h2>
+<p>代理（Proxy）是位于客户端和目标服务器之间的中介设备或程序。它可以根据不同的需求，代理客户端的请求或响应。代理能够隐藏客户端的真实信息、缓存请求、访问控制、加速响应等。代理服务器根据不同的功能可以分为正向代理和反向代理。</p>
+<hr />
+<h3 id="正向代理"><a class="header" href="#正向代理">正向代理</a></h3>
+<p>正向代理是指客户端通过代理服务器访问外部资源。在此过程中，代理服务器代表客户端发送请求并返回结果，常见的正向代理应用场景有：</p>
+<ul>
+<li><strong>VPN（虚拟专用网络）</strong>：VPN 是一种常见的正向代理，它通过加密传输保护客户端的隐私，并能让客户端访问受限区域的网络。</li>
+<li><strong>公司网关</strong>：在企业内部，正向代理通常用于控制员工访问外部网络。公司网关充当客户端与外部网络之间的代理，控制访问权限、记录流量和阻止有害内容。</li>
+</ul>
+<hr />
+<h3 id="反向代理"><a class="header" href="#反向代理">反向代理</a></h3>
+<p>反向代理是代理服务器位于客户端和一组服务器之间。客户端请求反向代理，而反向代理将请求转发到后端的真实服务器。反向代理的主要作用是隐藏后端服务器的具体位置和信息，同时可以进行负载均衡、缓存、SSL 终止等操作。</p>
+<ul>
+<li><strong>CDNs（内容分发网络）</strong>：CDN 通过反向代理缓存静态内容，将用户的请求引导到距离最近的节点。CDN 可以有效提高访问速度，并减轻源服务器的压力。</li>
+<li><strong>负载均衡器（Load Balancer）</strong>：负载均衡器也是反向代理的应用，通过将用户请求分发到多个后端服务器上，提升系统的处理能力和可用性。</li>
+</ul>
+<h2 id="负载均衡器load-balancer"><a class="header" href="#负载均衡器load-balancer">负载均衡器（Load Balancer）</a></h2>
+<p>负载均衡器是用于分配客户端请求的设备或软件，它将请求合理地分配到多台后端服务器上，从而避免单一服务器的过载，确保高可用性和高性能。</p>
+<p><img src="../image/system-5.png" alt="" /></p>
+<hr />
+<h3 id="原理"><a class="header" href="#原理">原理</a></h3>
+<p>负载均衡的核心思想是通过策略将流量分配给多个服务器，以提高性能和可靠性。负载均衡器充当客户端和后端服务器之间的中介，接收请求后根据选择的策略将请求分发到合适的服务器。</p>
+<hr />
+<h3 id="常见的负载均衡策略"><a class="header" href="#常见的负载均衡策略">常见的负载均衡策略</a></h3>
+<ol>
+<li><strong>轮询（Round Robin）</strong>：将请求依次分配给服务器，适用于每台服务器性能相近的场景。</li>
+<li><strong>加权轮询（Weighted Round Robin）</strong>：根据服务器的处理能力或负载情况，分配更多的请求给更强的服务器。</li>
+<li><strong>最少连接数（Least Connections）</strong>：将请求分配给当前连接数最少的服务器，适用于负载均衡较为动态的情况。</li>
+<li><strong>地理位置（Location）</strong>：根据用户的地理位置选择最合适的服务器，通常配合 CDN 使用。</li>
+<li><strong>哈希（Hashing）</strong>：通过客户端 IP、请求路径等信息生成哈希值，将请求固定路由到某个特定服务器，适用于需要会话保持的场景。</li>
+</ol>
+<hr />
+<h3 id="负载均衡的分类"><a class="header" href="#负载均衡的分类">负载均衡的分类</a></h3>
+<p>负载均衡器可以根据所操作的网络层级分为不同的类型：</p>
+<ul>
+<li><strong>Layer 4 负载均衡</strong>：操作在传输层（TCP），基于 IP 地址和端口号来决定请求的转发。其优点是速度快，且实现简单，但无法查看应用层的数据。</li>
+<li><strong>Layer 7 负载均衡</strong>：操作在应用层（HTTP），可以分析请求的具体内容，如 URL、请求头等，基于内容来进行智能路由。其缺点是处理速度较慢，但可以实现更灵活和复杂的负载均衡策略。</li>
+</ul>
+<hr />
+<h3 id="备用负载均衡器"><a class="header" href="#备用负载均衡器">备用负载均衡器</a></h3>
+<p>为了确保高可用性，一般会使用多个负载均衡器的备份方案。当一个负载均衡器发生故障时，另一个负载均衡器可以接管流量，保证服务持续运行。</p>
+<hr />
+<h3 id="常见的负载均衡器"><a class="header" href="#常见的负载均衡器">常见的负载均衡器</a></h3>
+<ul>
+<li><strong>Nginx</strong>：Nginx 是一款开源的高性能 HTTP 和反向代理服务器，同时也可以作为负载均衡器使用。它支持多种负载均衡算法，并且配置灵活，广泛用于大规模的 Web 应用中。</li>
+<li><strong>AWS Elastic Load Balancing（ELB）</strong>：AWS 提供的云负载均衡服务，可以自动调节负载，支持自动扩展功能。它可以处理 HTTP/HTTPS 请求，也支持基于 TCP 和 UDP 的负载均衡。</li>
+<li><strong>Google Cloud Load Balancing</strong>：GCP 提供的负载均衡解决方案，支持全球范围内的流量分配，并提供智能路由、自动扩展等功能。</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../system-design/11_cdns.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../system-design/13_consistent_hashing.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../system-design/11_cdns.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../system-design/13_consistent_hashing.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
